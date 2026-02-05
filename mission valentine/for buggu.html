@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #f6e6c9, #f4b6c2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 70px 80px;
+    border-radius: 40px;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.25);
+    z-index: 2;
+  }
+
+  h1 {
+    font-family: "The Seasons", "Playfair Display", serif;
+    font-size: 64px;
+    color: #7a1f3d;
+    margin-bottom: 45px;
+  }
+
+  .buttons {
+    position: relative;
+    height: 90px;
+  }
+
+  button {
+    padding: 18px 42px;
+    font-size: 22px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    font-family: inherit;
+  }
+
+  #yes {
+    background: #c9184a;
+    color: white;
+    left: 40px;
+  }
+
+  #no {
+    background: #6c757d;
+    color: white;
+    right: 40px;
+  }
+
+  /* 🌺 Hibiscus from TOP */
+  .flower {
+    position: absolute;
+    top: -60px;
+    font-size: 38px;
+    animation: fall linear forwards;
+    pointer-events: none;
+  }
+
+  @keyframes fall {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(110vh); opacity: 0; }
+  }
+
+  /* 💖 Heart burst */
+  .heart {
+    position: absolute;
+    font-size: 36px;
+    animation: burst 1.5s ease-out forwards;
+    pointer-events: none;
+  }
+
+  @keyframes burst {
+    0% { transform: scale(0); opacity: 0; }
+    40% { transform: scale(1.5); opacity: 1; }
+    100% { transform: scale(2.5); opacity: 0; }
+  }
+
+  /* 😝 Tongue emoji */
+  .tongue {
+    position: absolute;
+    font-size: 70px;
+    animation: pop 1.2s ease-out forwards;
+    pointer-events: none;
+  }
+
+  @keyframes pop {
+    0% { transform: scale(0); opacity: 0; }
+    30% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(0.4); opacity: 0; }
+  }
+
+  /* Final message */
+  .final-emoji {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 90px;
+    display: none;
+    z-index: 3;
+  }
+
+  .final-text {
+    position: fixed;
+    bottom: 30px;
+    width: 100%;
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+    color: #7a1f3d;
+    display: none;
+    z-index: 3;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="final-emoji" id="finalEmoji">💌😈</div>
+
+<div class="final-text" id="finalText">
+  NOW YOU ARE TIED UP TO ME FOR LIFE !!<br>
+  HAHAHAHAHAHAHAHAHA 😂😂😈
+</div>
+
+<div class="container">
+  <h1>Will You Be My Valentine? 🌹</h1>
+
+  <div class="buttons">
+    <button id="yes">Yes 💗</button>
+    <button id="no">No 🙄</button>
+  </div>
+</div>
+
+<script>
+  const yesBtn = document.getElementById("yes");
+  const noBtn = document.getElementById("no");
+  const finalEmoji = document.getElementById("finalEmoji");
+  const finalText = document.getElementById("finalText");
+
+  /* NO button runs away */
+  noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * 320 - 160;
+    const y = Math.random() * 160 - 80;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+    // 😝 tongue emoji on TRY
+    const emoji = document.createElement("div");
+    emoji.className = "tongue";
+    emoji.innerText = "😝";
+    emoji.style.left = Math.random() * 80 + "vw";
+    emoji.style.top = Math.random() * 60 + "vh";
+    document.body.appendChild(emoji);
+    setTimeout(() => emoji.remove(), 1200);
+  });
+
+  /* YES click */
+  yesBtn.addEventListener("click", () => {
+
+    finalEmoji.style.display = "block";
+    finalText.style.display = "block";
+
+    // 🌺 Hibiscus rain from TOP
+    for (let i = 0; i < 170; i++) {
+      const flower = document.createElement("div");
+      flower.className = "flower";
+      flower.innerText = "🌺";
+      flower.style.left = Math.random() * 100 + "vw";
+      flower.style.animationDuration = (2 + Math.random() * 3) + "s";
+      document.body.appendChild(flower);
+      setTimeout(() => flower.remove(), 5000);
+    }
+
+    // 💖 Heart burst
+    for (let i = 0; i < 45; i++) {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "💖";
+      heart.style.left = (50 + Math.random() * 20 - 10) + "vw";
+      heart.style.top = (50 + Math.random() * 20 - 10) + "vh";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 1500);
+    }
+  });
+</script>
+
+</body>
+</html>
+
+
+
